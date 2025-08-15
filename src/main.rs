@@ -11,10 +11,10 @@ const STATUS_URL: &str = "/rpc/Shelly.GetStatus";
 
 /// Temperature thresholds (°C)
 const OFF_ABOVE: f64 = 90.0;  // turn OFF when strictly above this
-const ON_BELOW: f64 = 70.0;   // turn ON when strictly below this
+const ON_BELOW: f64 = 80.0;   // turn ON when strictly below this
 
 /// Polling interval
-const POLL_SECS: u64 = 10;
+const POLL_SECS: u64 = 30;
 
 #[derive(Debug, Deserialize)]
 struct Temperature {

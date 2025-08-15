@@ -26,6 +26,8 @@ ShellyGuard monitors and controls a Shelly device's temperature and toggles the 
   - Turns **ON** below `70°C`.
 - **Polling interval**: Checks every `10 seconds`.
 
+## Future Plans
+
 ---
 
 Made with ❤️ by Bangy ☕
