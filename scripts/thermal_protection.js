@@ -2,8 +2,8 @@
 let tC_max = 90.0;   // °C: turn OFF above this
 let tC_min = 80.0;   // °C: turn ON below this (LOW_C < HIGH_C)
 let poll_ms = 30_000; // how often to check, in ms
-let start_hour = 8;  // active from this hour (inclusive)
-let end_hour = 16;   // active until this hour (exclusive)
+let hour_start = 8;  // active from this hour (inclusive)
+let hour_end = 16;   // active until this hour (exclusive)
 
 function set_power(power) {
   Shelly.call("Switch.Set", { id: 0, on: power }, function(res, code, msg) {
@@ -15,7 +15,7 @@ function check() {
   let now = new Date();
   let hour = now.getHours();
 
-  if (hour >= start_hour && hour < end_hour) {
+  if (hour >= hour_start && hour < hour_end) {
     // Within allowed hours → temperature control logic
     let status = Shelly.getComponentStatus("switch:0");
     let tC = status.temperature.tC;
@@ -28,7 +28,7 @@ function check() {
       print("Temp", tC, "°C < MIN", tC_min, "→ turning ON");
       set_power(true);
     } else {
-      print("Temp", tC, "°C → no action");
+      // print("Temp", tC, "°C — no action");
     }
   } else {
     // Outside allowed hours → force OFF
